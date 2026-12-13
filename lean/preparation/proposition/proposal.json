@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a natural number $k>2$",
+      "id": "size",
+      "lean_fragment": "∃ k : ℕ, 2 < k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a coloring of the $k$-element subsets of $L=\\{1,\\ldots,2k\\}$ with $k+1$ colors",
+      "id": "coloring",
+      "lean_fragment": "∃ c : {S : Finset (Fin (2 * k)) // S.card = k} → Fin (k + 1),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $(k+1)$-element subset $A\\subseteq L$",
+      "id": "test-subsets",
+      "lean_fragment": "∀ A : Finset (Fin (2 * k)), A.card = k + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A$ 的 $k$ 元子集中都出现全部 $k+1$ 种颜色",
+      "id": "all-colors",
+      "lean_fragment": "∀ i : Fin (k + 1),\n        ∃ S : {S : Finset (Fin (2 * k)) // S.card = k}, S.val ⊆ A ∧ c S = i",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9a26c0a93571b2db6d08d0ae6248e43e7a299f12",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records an existential question about a finite coloring. A positive answer establishes one allowed size and one coloring that works on every test subset. A negative answer rules out every allowed size.",
+      "credit": "Paul Erdős and M. Rosenfeld posed the question. Jie Ma and Quanyu Tang ruled out a composite number of colors, and Matt Stokes formalized that restriction. Andries Brouwer’s Johnson graph table and the constant-weight code tables exclude further small cases.",
+      "motivation": "The question asks whether a single coloring can make every test subset display the full palette. Its Johnson graph formulation connects the coloring problem to bounds for constant-weight codes and to partitions into Steiner systems.",
+      "statement": "Does there exist a natural number $k>2$ and a coloring of the $k$-element subsets of $L=\\{1,\\ldots,2k\\}$ with $k+1$ colors such that, for every $(k+1)$-element subset $A\\subseteq L$, all $k+1$ colors occur among the $k$-element subsets of $A$?",
+      "title": "The Erdős–Rosenfeld question on coloring subsets of a finite set"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定了这道有限着色的存在性问题。肯定答案确立一个允许的规模，并给出适用于该规模下全部测试子集的着色。否定答案排除每个允许的规模。",
+      "credit": "保罗·埃尔德什和 M. 罗森费尔德提出了这个问题。马杰与唐全宇排除了颜色数为合数的情形，Matt Stokes 将这一结果形式化。Andries Brouwer 的约翰逊图色数表和常重量码表排除了其他一些小规模情形。",
+      "motivation": "这道题问同一个着色能否让每个测试子集都呈现全部颜色。等价的约翰逊图色数表述将这个问题与常重量码的界和斯坦纳系分拆联系起来。",
+      "statement": "是否存在自然数 $k>2$，使得能用 $k+1$ 种颜色给 $L=\\{1,\\ldots,2k\\}$ 的所有 $k$ 元子集着色，并且对每个 $(k+1)$ 元子集 $A\\subseteq L$，$A$ 的 $k$ 元子集中都出现全部 $k+1$ 种颜色？",
+      "title": "埃尔德什–罗森费尔德的有限集合子集着色问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-232834-C3F3-ErdosRosenfeldRainbowColoringOfSubsets",
+  "review_scope": {
+    "boundary_cases": "k 等于二有三色构造并被严格不等式排除。k 等于三是第一个允许的规模，k 等于六是原版备注的历史实例。每个允许规模都满足 k < k+1 < 2k。",
+    "correspondence": {
+      "conclusion": "对每个这样的 A 和每种颜色 i，都存在 A 内的 k 元子集 S 使该着色给 S 指定 i。证明该存在命题即肯定回答，证明整条命题的否定即否定回答。",
+      "correspondence": "Lean 按存在 k、存在同一个 c、任取合格 A、任取 i、存在 S 的顺序绑定变量。A 比 S 多一个元素，因此包含与真包含在这里等价。逐色存在与固定上游 Property 中的颜色像等于全集等价。",
+      "definitions": "原底集从一编号，Lean 的 Fin 从零编号。加一的双射保持子集关系与基数，也可重标颜色。题面的 k 元子集在 Lean 中是恰有 k 个元素的 Finset 子类型。",
+      "hypotheses": "自然数 k 大于二。一项着色为底集的每个 k 元子集指定一种颜色，取值于 k 加一色。只对基数为 k 加一的测试集 A 要求彩虹性质。",
+      "reviewer": "site-review-iC6nk0wdyjkVeemEPpoXtYtna3m1GfDqEgdkBfbXUGI",
+      "scope": "题面覆盖原版的整个存在性提问。原版列出的 k 等于二是范围外正例，k 等于六是当时未决的一个范围内实例。文献归类为开放问题，已核实的后续成果给出等价改写、必要条件和部分排除。",
+      "source_statement": "1974 年 Springer 版《Hypergraph Seminar》卷 411 的《Unsolved problems》印刷第 283 页第 15 题询问是否存在大于二的 k，使大小为两倍 k 的集合可以按题述方式着色。根据同版第 283 页 OCR 片段、Erdős Problems 第 835 题和 Ma–Tang 问题 1.1 合读。https://doi.org/10.1007/BFb0066199"
+    },
+    "dependencies": "冻结声明只导入 Mathlib。数学对应使用 Fin 编号的双射、Finset 基数和子集关系，以及按色取见证与颜色像满集的等价。Ma–Tang 和上游的约翰逊图改写用于文献比对。",
+    "domains": "自然数 k、底集 Fin (2 * k)、底集上恰有 k 个元素的有限子集、底集上恰有 k 加一个元素的测试子集，以及 Fin (k + 1) 中的颜色。底集和颜色的具体符号均可双射重标。",
+    "nonvacuity": "每个允许的 k 都有测试子集，因为 k 加一小于两倍 k。每个测试集去掉任意一个元素便有 k 元子集。颜色集含有 k 加一个元素，全称条件必须逐个见证。",
+    "preparer": "site-publication-9a26c0a93571b2db6d08d0ae6248e43e7a299f12",
+    "reviewer": "site-review-iC6nk0wdyjkVeemEPpoXtYtna3m1GfDqEgdkBfbXUGI",
+    "source_sha256": "1a36d9b9f863c421e56eb346a1bd6a97cc97e6eb8ed2a488ac136bf335c2b155",
+    "target_digest": "eff932f7b6366749e2a82dd8261e99021d8cf8b39598d6160f0cbe41e5ef8a29"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "M. Rosenfeld"
+    ],
+    "locator": "Problem 15, p. 283, “Unsolved problems”, Hypergraph Seminar, Lecture Notes in Mathematics 411, Springer (1974). Erdős Problems index no. 835.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and M. Rosenfeld posed the question. Jie Ma and Quanyu Tang excluded the composite case, and Matt Stokes formalized that partial result. Andries Brouwer and the constant-weight code tables give additional finite exclusions.",
+    "revision": "9a26c0a93571b2db6d08d0ae6248e43e7a299f12",
+    "sha256": "1a36d9b9f863c421e56eb346a1bd6a97cc97e6eb8ed2a488ac136bf335c2b155"
+  },
+  "source_digest": "1a36d9b9f863c421e56eb346a1bd6a97cc97e6eb8ed2a488ac136bf335c2b155",
+  "sources": {
+    "README.md": {
+      "sha256": "1a36d9b9f863c421e56eb346a1bd6a97cc97e6eb8ed2a488ac136bf335c2b155"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ k : ℕ, 2 < k ∧\n  ∃ c : {S : Finset (Fin (2 * k)) // S.card = k} → Fin (k + 1),\n    ∀ A : Finset (Fin (2 * k)), A.card = k + 1 →\n      ∀ i : Fin (k + 1),\n        ∃ S : {S : Finset (Fin (2 * k)) // S.card = k}, S.val ⊆ A ∧ c S = i\n)\n",
+    "state": "preparing",
+    "target_digest": "eff932f7b6366749e2a82dd8261e99021d8cf8b39598d6160f0cbe41e5ef8a29"
+  },
+  "target_id": "proposition"
+}

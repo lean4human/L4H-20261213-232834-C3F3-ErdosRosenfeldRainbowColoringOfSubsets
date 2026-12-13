@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k 等于二时，可按四点完全图的三组对边给六条边着色，每个三角形三色齐全。原问从三开始，正好排除此例。",
+      "clause": "size",
+      "conclusion": "肯定回答只需一个满足后续条件的 k。否定回答必须排除每一个大于二的 k 的所有候选着色。",
+      "definitions": "ℕ 给出自然数范围，Lean 的 2 < k 与双语的 k 大于二相同。底集基数由这个变量确定为 2 * k。",
+      "dependencies": "量词仅依赖自然数比较和后续由同一个 k 参数化的有限着色。固定上游 Erdos835.erdos_835 采用相同的存在范围。",
+      "hypotheses": "2 < k 是存在命题中与着色条件合取的限制。原版第 15 题的开头与两种语言都明确保留该限制。",
+      "nonvacuity": "允许范围包含 k 等于三。此时有六点、四种颜色及四点测试集，外层取值域和后续测试条件均非空。",
+      "quantifiers": "存在量词在声明最外层，先选定一个自然数 k，再在同一个 k 上选择着色并检验测试集与颜色。",
+      "scope_and_credit": "范围取自 Erdős 与 Rosenfeld 在 1974 年出版卷第 283 页第 15 题的题句。原版 k 等于六的备注指向一个允许规模。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在最小允许的 k 等于三时，函数域有二十个三元子集，值域有四个颜色。Lean 中含零的编号保留基数。",
+      "clause": "coloring",
+      "conclusion": "每个底集 k 元子集得到某个允许颜色。子集重标会在双射下携带着色，因而完全保留后续彩虹性质。",
+      "definitions": "Fin (2 * k) 有两倍 k 个标签，标签加一可得到题面底集。子类型限制输入恰为 k 元有限子集，Fin (k + 1) 枚举所有颜色。",
+      "dependencies": "该子句使用 Mathlib 的 Fin 与 Finset.card。将底集和颜色重标所需的双射保持子集基数、包含和颜色相等。",
+      "hypotheses": "函数域限制的是输入子集的基数。颜色分配对每个这样的输入恰有一个值，两种语言的假设都说明这是一项全局着色。",
+      "nonvacuity": "两倍 k 至少为 k，底集中存在 k 元子集。有限颜色集有 k 加一个元素，可以对同一颜色逐处比较。",
+      "quantifiers": "对选定的 k 存在一个全域函数 c。c 的绑定在任取 A 与 i 之前，因此每个测试集使用同一项着色。",
+      "scope_and_credit": "原版的 OCR 将前处写作 k-tuples，同一题句末写作 k-subsets。Bloom 与 Ma–Tang 问题 1.1 的重述明确取无序子集。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "由 k 大于二有 k + 1 < 2 * k，故每个合格 A 本身是真子集。原索引的真包含与双语题面的包含在此一致。",
+      "clause": "test-subsets",
+      "conclusion": "每个满足基数条件的 A 都传给后续逐色见证子句。换一个测试集可能换见证 S，所用着色 c 由外层固定。",
+      "definitions": "A 的类型是 Finset (Fin (2 * k))，因而元素全部来自底集。card 等式准确表达题面所说的 k 加一元。",
+      "dependencies": "Fin 与 Finset.card 已确定底集和测试集。固定上游 Erdos835.Property 对 A 使用同一基数前件。",
+      "hypotheses": "蕴涵的前件是 A.card = k + 1。双语题面都限定测试集的这一基数，未附加对称性、可分拆性或特定编号。",
+      "nonvacuity": "可直接取底集重标后的前 k 加一个点作为测试集。k 等于三时有十五个四元测试集且判定逐个适用。",
+      "quantifiers": "固定 k 与同一个 c 后，∀ A 覆盖底集上的全部有限子集。基数等式把所求性质限制到每个 k 加一元的 A。",
+      "scope_and_credit": "Bloom 的题句与 Ma–Tang 问题 1.1 都量化每个 k 加一元测试集。指定对称群的后续算例带有限制，仅覆盖其中部分候选。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对最小规模 k 等于三，四元测试集的四个三元子集必须呈现四种颜色。任一颜色缺失即可否定该测试集的条件。",
+      "clause": "all-colors",
+      "conclusion": "每种颜色都有一个见证，与测试集中 k 元子集的颜色像等于全集等价。这样的子集恰有 k 加一个，因此每色恰出现一次。",
+      "definitions": "S 的类型内置基数 k，S.val ⊆ A 表示 S 在测试集内，c S = i 表示该见证呈现指定颜色。",
+      "dependencies": "由有限集基数和像的成员定义可把见证双向翻译为 Erdos835.Property。Ma–Tang 的图论等价使用相邻两子集的并集作为测试集。",
+      "hypotheses": "A 的基数为 k 加一，S 的基数为 k。在这些限制下 S.val ⊆ A 自动给出固定上游颜色像所用的真包含。",
+      "nonvacuity": "从任一合格 A 删除一个点便得到允许的 S，且 Fin (k + 1) 有元素。每种颜色由存在子句要求实际见证。",
+      "quantifiers": "固定 k、c 与合格的 A 后任取颜色 i，再存在一个 S。见证可随 A 和 i 改变，同一 c 决定每个见证的颜色。",
+      "scope_and_credit": "Ma–Tang 定理 2.2 与 Stokes 固定声明排除合数色数分支。原命题仍允许素数色数，一个分支的否定不足以否证整个存在命题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8ada7049bcc556f7509b00d7022f66fadd561f367831610d9912c4673c0ff329",
+  "repository": "lean4human/L4H-20261213-232834-C3F3-ErdosRosenfeldRainbowColoringOfSubsets",
+  "reviewer_operation": "site-review-iC6nk0wdyjkVeemEPpoXtYtna3m1GfDqEgdkBfbXUGI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原问来自 Springer 1974 年版《Hypergraph Seminar》（Lecture Notes in Mathematics 411）所收《Unsolved problems》，该章印刷页 278–287。Google Books 同版 PA283 冻结 OCR 摘录含“15 . Is there a k > 2 so that one can color the k - tuples of a set | L | = 2k by k + 1 colors”及“For k = 2 this is trivially possible”，另一个片段记载“The next doubtful case is k = 6”并接第 16 题。第 283 页整页影像和签名排版未核实。OCR 中的子集符号、下标及署名用 Bloom 的第 835 题和 Ma–Tang 问题 1.1 交叉核对。Bloom 该题明确署名 Paul Erdős 与 Rosenfeld。1974 作为已核实出处年份。https://doi.org/10.1007/BFb0066199 https://books.google.com/books?id=1Jt7CwAAQBAJ&pg=PA283 https://www.erdosproblems.com/835\n\n冻结坐标、管理详情修订 3 和同提交的 publicationUrl 相符。管理详情的 proposition 表达式加 Mathlib 导入和 wishpool_target_prop 包装后与 Target.lean 逐字一致，文件 SHA-256 与冻结 targetDigest 一致。中英文题名、题面、假设和出处已对回冻结 README。实际 KaTeX 0.19.1 对两种语言各九处题面与六处假设公式严格渲染成功，检查了大于、属于、包含、自然数、花括号、省略号及加号。标签图论与组合数学符合子集着色及其图色数等价，文献来源为研究文集中的问题。原版以提问登记，form 和 targetRegistration.kind 均为 open-question。\n\n证明方向是存在一个大于二的自然数 k 和一项着色 c，对每个合格 A 及每个 i 都有见证。否证方向是对每个允许的 k 及每项这样的 c，都存在一个合格的 A 缺少某个颜色。固定 Formal Conjectures 提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 Erdos835.erdos_835 是正向命题，Erdos835.johnson_chromaticNumber 是借助团下界得到的等价否证表述，两者均有 sorry。以 Property 的像等于全集对回逐色见证。相邻 k 元集的并集恰为测试集，测试集的 k 元子集恰组成有 k 加一个顶点的团，故约翰逊图等价覆盖整个问题。固定上游源码头标 Apache-2.0。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/835.lean\n\n管理详情中 Ma–Tang 的固定 PDF 第 1 页问题 1.1 和 1.3 交代原问及图论表述。第 3 页定理 2.2 只排除 k 加一为合数，引理 2.3 表明素数分支满足必要的整除条件。Brouwer 色数表中底集大小为 6 至 16 的对应对角线给出 k 为 3 至 8 的排除，依次用下界 6、6、8、8、10、10。Agrell、Vardy 和 Zeger 常重量码在线表在距离四及半重量的条目，给 k 为 10、12、14 的独立数上界 16652、207078、2593606。用顶点总数除以上界向上取整，色数至少为 12、14、16。与合数分支合并后，16 是这些材料尚未排除的最小 k。固定的 k 等于 16 研究只在指定对称性下排除某些斯坦纳系或着色。https://github.com/QuanyuTang/erdos-problem-835/blob/7f131832bab5abfc903014ddb61efff21d56ae01/On_Problem_835.pdf https://aeb.win.tue.nl/graphs/Johnson.html https://codes.se/bounds/cw.html https://github.com/veljjanoski/erdos835/blob/e0e2ae65257d05978581393c25102b933cdd4640/README.md\n\nPalomar 第 1 版登记与固定代码摘要一致。Stokes 在 3a8d4cb348203b172c050917eaf1fa03679f002f 的 Solution.lean 给出 property_iff_chromaticNumber、johnson_chromaticNumber_composite、johnson_chromaticNumber_odd 和 johnsonGraph_18_9_chromaticNumber，覆盖等价与部分否定。其摘要明确称全题仍开放，管理引文 open-as-of 的 2026-11-01 对应该登记。Marín 在 6eb8dad56bc31d0e5b0b64ad0931281bcbd71703 的 Solution.lean 给出 indepNum_johnson_le_johnsonBound，覆盖约翰逊独立数上界。两个固定登记与代码头均标 Apache-2.0。https://data.palomar-registry.org/entries/PALOMAR-2026-11-01-000008-v1.json https://data.palomar-registry.org/entries/PALOMAR-2026-11-06-000013-v1.json\n\n固定证据未给出完整外部解答。同版管理引文以 1974 年章节及 origin 记录出处，Bloom 记录索引和归属，Ma–Tang、Brouwer 和码表记录部分成果，Stokes 记录有日期的开放状态及部分形式化。现有引文角色支持这些覆盖范围。清单中的有限实例说明对应肯定方向的见证形式。本站的目标准入需题仓适用的正式 CI 与同次运行产物，证明或否证状态还需对应冻结目标的本站验收回执。本次结论只确认来源与目标对应。",
+  "source_digest": "1a36d9b9f863c421e56eb346a1bd6a97cc97e6eb8ed2a488ac136bf335c2b155",
+  "target_id": "proposition"
+}
