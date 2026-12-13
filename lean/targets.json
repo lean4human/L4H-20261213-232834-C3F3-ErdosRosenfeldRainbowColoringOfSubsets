@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "eff932f7b6366749e2a82dd8261e99021d8cf8b39598d6160f0cbe41e5ef8a29",
       "source": {
-        "revision": "b9c5ed392c4fb8f9295292e35a616e2d2e8d80a1",
+        "revision": "9a26c0a93571b2db6d08d0ae6248e43e7a299f12",
         "path": "README.md",
-        "sha256": "4981615cf0ebbedb25da01ae1d0a15bd1d6d0977fb5185560084add96d467e0b",
+        "sha256": "1a36d9b9f863c421e56eb346a1bd6a97cc97e6eb8ed2a488ac136bf335c2b155",
         "authors": [
           "Paul Erdős",
           "M. Rosenfeld"
