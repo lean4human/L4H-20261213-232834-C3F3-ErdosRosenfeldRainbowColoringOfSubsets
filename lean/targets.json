@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-232834-C3F3-ErdosRosenfeldRainbowColoringOfSubsets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "eff932f7b6366749e2a82dd8261e99021d8cf8b39598d6160f0cbe41e5ef8a29",
+      "source": {
+        "revision": "b9c5ed392c4fb8f9295292e35a616e2d2e8d80a1",
+        "path": "README.md",
+        "sha256": "4981615cf0ebbedb25da01ae1d0a15bd1d6d0977fb5185560084add96d467e0b",
+        "authors": [
+          "Paul Erdős",
+          "M. Rosenfeld"
+        ],
+        "locator": "Problem 15, p. 283, “Unsolved problems”, Hypergraph Seminar, Lecture Notes in Mathematics 411, Springer (1974). Erdős Problems index no. 835.",
+        "prior_credit": "Paul Erdős and M. Rosenfeld posed the question. Jie Ma and Quanyu Tang excluded the composite case, and Matt Stokes formalized that partial result. Andries Brouwer and the constant-weight code tables give additional finite exclusions."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a natural number $k>2$ and a coloring of the $k$-element subsets of $L=\\{1,\\ldots,2k\\}$ with $k+1$ colors such that, for every $(k+1)$-element subset $A\\subseteq L$, all $k+1$ colors occur among the $k$-element subsets of $A$?",
+          "title": "The Erdős–Rosenfeld question on coloring subsets of a finite set",
+          "value": "The statement specifies the same coloring across all test subsets. A proof would give a finite witness, while a disproof would rule out every allowed size. The equivalent Johnson graph coloring connects the question to bounds for constant-weight codes and to large sets of Steiner systems."
+        },
+        "zh": {
+          "statement": "是否存在自然数 $k>2$，使得能用 $k+1$ 种颜色给 $L=\\{1,\\ldots,2k\\}$ 的所有 $k$ 元子集着色，并且对每个 $(k+1)$ 元子集 $A\\subseteq L$，$A$ 的 $k$ 元子集中都出现全部 $k+1$ 种颜色？",
+          "title": "埃尔德什–罗森费尔德的有限集合子集着色问题",
+          "value": "目标要求同一个着色同时满足所有测试子集。证明该命题需要给出一个有限见证，否证需要排除每个允许的规模。等价的约翰逊图着色把原问与常重量码的界和斯坦纳系大集联系起来。"
+        }
+      }
+    }
+  }
 }
